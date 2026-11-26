@@ -1,10 +1,15 @@
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddRazorPages();
 var app = builder.Build();
 
 app.MapStaticAssets();
+app.MapRazorPages();
+
+// TODO: El logo cambiarlo a png
 
 
-app.MapGet("/", () =>
+/* app.MapGet("/", () =>
 {
     string html = $"""
         <!DOCTYPE html>
@@ -121,7 +126,7 @@ app.MapGet("/status", () =>
         """;
 
     return Results.Content(html, "text/html; charset=utf-8");
-});
+}); */
 
 
 
