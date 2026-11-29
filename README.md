@@ -24,6 +24,8 @@ Abrir en el navegador:
 - Inicio: http://localhost:8080/
 - Acerca de: http://localhost:8080/about
 - Estado: http://localhost:8080/status
+- Surplus: http://localhost:8080/surplus
+- Ticket: http://localhost:8080/ticket
 
 Para comprobar los contenedores:
 
@@ -80,6 +82,8 @@ El backend no publica ningún puerto en el ordenador. Los dos servicios se comun
 | `/` | Página principal de NovaHarvest. |
 | `/about` | Información del proyecto y del autor. |
 | `/status` | Fecha y hora del servidor. |
+| `/Surplus` | Surplus. |
+| `/ticket` | Ticket. |
 | `/css/site.css` | Hoja de estilos. |
 | `/img/logo.png` | Logotipo. |
 
