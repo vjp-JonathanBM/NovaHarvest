@@ -12,8 +12,4 @@ public class Surplus(string product, string producer, string village, DateTime h
     public decimal PricePerKg { get; set; } = pricePerKg;
     public string? Note { get; set; } = note;
 
-
-    //TODO: Entiendo que los valores que pide en la pagina 6 se harian en el Model creando el objeto desde alli
-
-
 }
