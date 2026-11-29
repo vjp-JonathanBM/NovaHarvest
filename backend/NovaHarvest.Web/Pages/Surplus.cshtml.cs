@@ -59,9 +59,9 @@ public class SurplusModel : PageModel
     {
         return CalculateRemainingKg() switch
         {
-            0 => "Agotado",
-            <= LOWSTOCKKG => "¡Últimos kilos!",
-            _ => "Disponible"
+            0 => status[1],
+            <= LOWSTOCKKG => status[0],
+            _ => status[2]
         }; 
     }
 

@@ -1,6 +1,8 @@
 @page
 @model SurplusModel
-
+@{
+    ViewData["title"] = "Surplus";
+}
 <h1>Excedente destacado</h1>
 <h2>@Model.surplus.Product</h2>
 <p>Productor: @Model.surplus.Producer (@Model.surplus.Village)</p>

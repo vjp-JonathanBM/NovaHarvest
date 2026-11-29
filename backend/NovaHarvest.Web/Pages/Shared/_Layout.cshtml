@@ -9,19 +9,27 @@
 
 <body>
     <header>
-        <img src="/img/logo.jpg" alt="Logotipo de NovaHarvest" width="80">
-        <h2>NovaHarvest</h2>
+        <div class="header-brand">
+            <div class="brand-logo">
+                <img src="/img/logo.jpg" alt="Logotipo de NovaHarvest" width="80">
+            </div>
+            <div class="brand-name">
+                NovaHarvest
+            </div>
+        </div>
+        
         <nav>
-            <a href="/">Inicio</a>
-            <a href="/about">Acerca de</a>
-            <a href="/status">Estado</a>
+            <a href="/surplus">Página 1</a>
+            <a href="/about">Página 2</a>
+            <a href="/status">Página 3</a>
+            <a href="/ticket">Página 4</a>
         </nav>
     </header>
     <main>
         @RenderBody()
     </main>
     <footer>
-        NovaHarvest · IES Valle del Jerte · @(DateTime.Now.Year)
+        NovaHarvest · IES Valle del Jerte · @(DateTime.Now.Year) · Entorno: @Environment.MachineName
     </footer>
 </body>
 
