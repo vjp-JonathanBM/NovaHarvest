@@ -4,7 +4,7 @@
 @{
     ViewData["title"] = "Estado";
 }
-<p>Fecha y hora: @Model.currentDate</p>
-<p>Servidor: @Environment.MachineName</p>
-<p>Visitas desde el arranque: @Model.visitas</p>
+<p>Fecha y hora: @Model.CurrentDate</p>
+<p>Servidor: @Model.ServerName</p>
+<p>Visitas desde el arranque: @SiteStats.Visits</p>
 <p>Pagina generada por ASP.NET Core (Kestrel) con Razor Pages</p>

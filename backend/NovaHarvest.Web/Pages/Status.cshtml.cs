@@ -4,16 +4,14 @@ using NovaHarvest.Web.Models;
 public class StatusModel : PageModel
 {
 
-    public string currentDate { get; set;} =  DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
-    public int Visits { get; set; }
+    public string CurrentDate { get; set;} =  DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
 
-    public int visitas { get; set; } = 0;
+    public string ServerName = "";
     public void OnGet()
     {
-        string currentDate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+        string CurrentDate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+        ServerName = Environment.MachineName;
         SiteStats.Visits++;
-        Visits = SiteStats.Visits;
-        visitas++;
     }
 
 }

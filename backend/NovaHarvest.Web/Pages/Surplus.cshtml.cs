@@ -3,24 +3,25 @@ using NovaHarvest.Web.Models;
 
 public class SurplusModel : PageModel
 {
-    private const decimal SURPLUSDISCOUNT = 0.30m;
-    private const int BOXKG = 5;
-    private const int SHELFLIFEDAYS = 7;
-    private const int LOWSTOCKKG = 50;
+    private const decimal SurplusDiscount = 0.30m;
+    private const int BoxKg = 5;
+    private const int ShelfLifeDays = 7;
+    private const int LowStockKg = 50;
+
+    public int KgPerBox;
+    public int Packages;
+    public int RestKg;
 
     private readonly string [] status = ["¡Ultimos kilos!", "Agotado", "Disponible"];
 
     public Surplus surplus = new("Cereza Picota", "Huerta Los Castaños", "Cabezuela del Valle", 
             DateTime.Today.AddDays(-2) , 343, 120, 3.20m, "<b>Recoger antes de las 14:00</b>");
 
-    public string ShowPackaging()
+    public void OnGet()
     {
-        int packages, restKg;
-        packages = surplus.AvailableKg / BOXKG;
-        restKg = surplus.AvailableKg % BOXKG;
-        return (restKg != 0)
-        ? $"{packages} cajas de {BOXKG} kg y {restKg} kg sueltos"
-        : $"{packages} cajas de {BOXKG} kg";
+        KgPerBox = BoxKg;
+        Packages = surplus.AvailableKg / BoxKg;
+        RestKg = surplus.AvailableKg % BoxKg;
     }
 
     public int CalculateRemainingKg()
@@ -30,7 +31,7 @@ public class SurplusModel : PageModel
 
     public decimal ShowPriceWithDiscount()
     {
-        return surplus.PricePerKg * (1 - SURPLUSDISCOUNT);
+        return surplus.PricePerKg * (1 - SurplusDiscount);
     }
 
     public bool IsUrgent()
@@ -40,14 +41,14 @@ public class SurplusModel : PageModel
     }
     public int CalculateRemainingDays()
     {
-        DateTime expirationDate = surplus.HarvestDate.AddDays(SHELFLIFEDAYS);
+        DateTime expirationDate = surplus.HarvestDate.AddDays(ShelfLifeDays);
 
         return (expirationDate.Date - DateTime.Today).Days;
     }
 
     public DateTime CalculateRemainingDate()
     {
-        return surplus.HarvestDate.AddDays(SHELFLIFEDAYS);
+        return surplus.HarvestDate.AddDays(ShelfLifeDays);
     }
 
     public decimal ShowExcedentPrice()
@@ -60,7 +61,7 @@ public class SurplusModel : PageModel
         return CalculateRemainingKg() switch
         {
             0 => status[1],
-            <= LOWSTOCKKG => status[0],
+            <= LowStockKg => status[0],
             _ => status[2]
         }; 
     }

@@ -14,9 +14,16 @@
 <p>Precio original: @Model.surplus.PricePerKg.ToString("N2") € / kg</p>
 <p>Precio de excedente: @Model.ShowPriceWithDiscount().ToString("N2") € / kg</p>
 <p>Kilos disponibles: @Model.surplus.AvailableKg</p>
-<p>@Model.ShowPackaging()</p>
+
+<p>
+    @Model.Packages cajas de @Model.KgPerBox kg
+    @if (Model.RestKg != 0)
+    {
+        <text>y @Model.RestKg kg sueltos</text>
+    }
+</p>
 <p>Valor del excedente: @Model.ShowExcedentPrice().ToString("N2") €</p>
 <p>Estado: @Model.ShowStatus()</p>
 
-<p>Nota del productor: @Html.Raw(Model.surplus.Note ?? "Sin observaciones")</p>
+<p>Nota del productor: @(Model.surplus.Note ?? "Sin observaciones")</p>
 <button @(Model.CalculateRemainingKg()==0 ? "Disabled" : "")>Reservar</button>
