@@ -77,15 +77,21 @@ El backend no publica ningún puerto en el ordenador. Los dos servicios se comun
 
 ## Rutas
 
-| Ruta | Descripción |
+| Ruta | Descripción | Fichero .cshtml | PageModel
+|---|---|---|---|
+| `/` | Página principal de NovaHarvest. | Pages/Index.cshtml | -
+| `/about` | Información del proyecto y del autor. | Pages/About.cshtml | -
+| `/status` | Fecha y hora del servidor. | Pages/Status.cshtml | Pages/Status.cshtml.cs
+| `/Surplus` | Surplus. | Pages/Surplus.cshtml | Pages/Surplus.cshtml.cs
+| `/ticket` | Ticket. | Pages/Reservations/Ticket.cshtml | Pages/Reservations/Ticket.cshtml.cs
+
+## Ficheros especiales
+
+| Fichero especial | Descripción |
 |---|---|
-| `/` | Página principal de NovaHarvest. |
-| `/about` | Información del proyecto y del autor. |
-| `/status` | Fecha y hora del servidor. |
-| `/Surplus` | Surplus. |
-| `/ticket` | Ticket. |
-| `/css/site.css` | Hoja de estilos. |
-| `/img/logo.png` | Logotipo. |
+| _ViewImports.cshtml | Sirve para importar namespaces y establecer directivas que estarán disponibles en las vistas Razor.
+| _ViewStart.cshtml | Sirve para ejecutar código Razor antes de renderizar cada página.
+| Shared/_Layout.cshtml | Es una plantilla HTML para reutilizar en diferentes páginas
 
 ## Pruebas realizadas
 

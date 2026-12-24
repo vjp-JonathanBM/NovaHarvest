@@ -4,26 +4,20 @@
     ViewData["title"] = "Surplus";
 }
 <h1>Excedente destacado</h1>
-<h2>@Model.surplus.Product</h2>
-<p>Productor: @Model.surplus.Producer (@Model.surplus.Village)</p>
-<p>Cosecha: @Model.surplus.HarvestDate.ToString("dd/MM/yyyy")</p>
-<p>Consumir antes del: @Model.CalculateRemainingDate().ToString("dd/MM/yyyy")</p>
-<p class="@(Model.IsUrgent() ? "urgent" : "")">
-    Días para consumirlo: @Model.CalculateRemainingDays()
+<h2>@Model.Surplus.Product</h2>
+<p>Productor: @Model.Surplus.Producer (@Model.Surplus.Village)</p>
+<p>Cosecha: @Model.Surplus.HarvestDate.ToString("dd/MM/yyyy")</p>
+<p>Consumir antes del: @Model.RemainingDate.ToString("dd/MM/yyyy")</p>
+<p class="@(Model.IsUrgent() ? "urgent" : null)">
+    Días para consumirlo: @Model.RemainingDays
 </p>
-<p>Precio original: @Model.surplus.PricePerKg.ToString("N2") € / kg</p>
-<p>Precio de excedente: @Model.ShowPriceWithDiscount().ToString("N2") € / kg</p>
-<p>Kilos disponibles: @Model.surplus.AvailableKg</p>
+<p>Precio original: @Model.Surplus.PricePerKg.ToString("C") / kg</p>
+<p>Precio de excedente: @Model.PriceWithDiscount.ToString("C") / kg</p>
+<p>Kilos disponibles: @Model.RemainingKg</p>
 
-<p>
-    @Model.Packages cajas de @Model.KgPerBox kg
-    @if (Model.RestKg != 0)
-    {
-        <text>y @Model.RestKg kg sueltos</text>
-    }
-</p>
-<p>Valor del excedente: @Model.ShowExcedentPrice().ToString("N2") €</p>
+<p>@Model.Packages cajas de @Model.KgPerBox kg y @Model.RestKg kg sueltos</p>
+<p>Valor del excedente: @Model.ExcedentPrice.ToString("C")</p>
 <p>Estado: @Model.ShowStatus()</p>
 
-<p>Nota del productor: @(Model.surplus.Note ?? "Sin observaciones")</p>
-<button @(Model.CalculateRemainingKg()==0 ? "Disabled" : "")>Reservar</button>
+<p>Nota del productor: @(Model.Surplus.Note ?? "Sin observaciones")</p>
+<button disabled="@(Model.RemainingKg==0 ? "disabled" : null)">Reservar</button>
