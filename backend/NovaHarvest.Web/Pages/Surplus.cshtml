@@ -8,7 +8,7 @@
 <p>Productor: @Model.Surplus.Producer (@Model.Surplus.Village)</p>
 <p>Cosecha: @Model.Surplus.HarvestDate.ToString("dd/MM/yyyy")</p>
 <p>Consumir antes del: @Model.RemainingDate.ToString("dd/MM/yyyy")</p>
-<p class="@(Model.IsUrgent() ? "urgent" : null)">
+<p class="@(Model.Urgent ? "urgent" : null)">
     Días para consumirlo: @Model.RemainingDays
 </p>
 <p>Precio original: @Model.Surplus.PricePerKg.ToString("C") / kg</p>
@@ -17,7 +17,7 @@
 
 <p>@Model.Packages cajas de @Model.KgPerBox kg y @Model.RestKg kg sueltos</p>
 <p>Valor del excedente: @Model.ExcedentPrice.ToString("C")</p>
-<p>Estado: @Model.ShowStatus()</p>
+<p>Estado: @Model.RemainingKgText</p>
 
 <p>Nota del productor: @(Model.Surplus.Note ?? "Sin observaciones")</p>
 <button disabled="@(Model.RemainingKg==0 ? "disabled" : null)">Reservar</button>
